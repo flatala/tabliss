@@ -20,13 +20,21 @@
         background: var(--glass-tint)
         backdrop-filter: var(--glass-filter)
         box-shadow: var(--glass-shadow)
+        color: var(--glass-text)
         font-size: 0.8em
         text-align: center
         caret-color: transparent
 
         &::placeholder
-            color: inherit
-            opacity: 0.8
+            color: var(--glass-text)
+            opacity: 1
+
+.Dashboard .Search > input
+    color: var(--glass-text)
+
+    &::placeholder
+        color: var(--glass-text)
+        opacity: 1
 
         &:focus
             outline: none
