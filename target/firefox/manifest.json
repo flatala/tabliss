@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "New Tab",
   "short_name": "New Tab",
-  "version": "2.6.10",
+  "version": "2.6.11",
   "description": "Minimal frosted-glass New Tab page.",
   "browser_specific_settings": {
     "gecko": {
