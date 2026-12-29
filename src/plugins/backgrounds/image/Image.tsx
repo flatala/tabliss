@@ -57,7 +57,14 @@ const Image: React.FC<Props> = ({ cache = defaultCache }) => {
     savePreview(url, key);
   }, [cache.length, file, url]);
 
-  if (!url) return <div className="Image fullscreen" />;
+  if (!url) {
+    return (
+      <Backdrop
+        className="Image fullscreen"
+        style={{ backgroundImage: 'url("/wallpaper.png")' }}
+      />
+    );
+  }
 
   return (
     <Backdrop

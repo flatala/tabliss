@@ -1,7 +1,4 @@
 import { nanoid as generateId } from "nanoid";
-import { defaultData as defaultGiphyData } from "../../plugins/backgrounds/giphy/types";
-import { defaultData as defaultGradientData } from "../../plugins/backgrounds/gradient/types";
-import { defaultData as defaultUnsplashData } from "../../plugins/backgrounds/unsplash/types";
 import { defaultData as defaultSearchData } from "../../plugins/widgets/search/types";
 import { defaultData as defaultTimeData } from "../../plugins/widgets/time/types";
 
@@ -156,22 +153,9 @@ type Storage = {
 
 function translateData(type: string, storage?: Storage) {
   switch (type) {
-    case "extra/backgrounds/giphy":
-      return storage ? { ...defaultGiphyData, ...storage.settings } : undefined;
-
-    case "core/backgrounds/gradient":
-      return storage
-        ? { ...defaultGradientData, ...storage.settings }
-        : undefined;
-
     case "core/backgrounds/image":
       // @todo Can I move this to cache?
       return undefined;
-
-    case "extra/backgrounds/unsplash":
-      return storage
-        ? { ...defaultUnsplashData, ...storage.settings }
-        : undefined;
 
     case "core/widgets/links":
       return storage ? { columns: 1, ...storage.settings } : undefined;

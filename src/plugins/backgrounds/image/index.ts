@@ -4,8 +4,8 @@ import ImageSettings from "./ImageSettings";
 
 const config: Config = {
   key: "background/image",
-  name: "Upload Images",
-  description: "See your own images.",
+  name: "Wallpaper",
+  description: "Use the default wallpaper or upload your own.",
   dashboardComponent: Image,
   settingsComponent: ImageSettings,
   supportsBackdrop: true,

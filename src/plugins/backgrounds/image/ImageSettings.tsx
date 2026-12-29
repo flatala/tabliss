@@ -29,10 +29,10 @@ const ImageSettings: React.FC<Props> = ({ cache = defaultCache, setCache }) => {
       </label>
 
       <div className="grid">
-        {urls &&
+        {urls && urls.length > 0 ? (
           urls.map((url, index) => (
             <div className="preview" key={index}>
-              <img src={url} />
+              <img src={url} alt="" />
               <IconButton
                 onClick={() => removeImage(index)}
                 title="Remove image"
@@ -40,7 +40,12 @@ const ImageSettings: React.FC<Props> = ({ cache = defaultCache, setCache }) => {
                 <RemoveIcon />
               </IconButton>
             </div>
-          ))}
+          ))
+        ) : (
+          <div className="preview">
+            <img src="/wallpaper.png" alt="Default wallpaper" />
+          </div>
+        )}
       </div>
 
       {largeImages && (
