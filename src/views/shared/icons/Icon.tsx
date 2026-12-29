@@ -1,5 +1,5 @@
-import icons from "feather-icons/dist/icons.json";
 import React, { FC } from "react";
+import { renderFeatherElements } from "./featherElements";
 
 type Props = {
   colour?: string;
@@ -19,8 +19,9 @@ const Icon: FC<Props> = ({ colour = "currentColor", name, size = 24 }) => (
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      dangerouslySetInnerHTML={{ __html: icons[name] }}
-    />
+    >
+      {renderFeatherElements(name)}
+    </svg>
   </i>
 );
 

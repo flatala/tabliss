@@ -1,5 +1,5 @@
-import icons from "feather-icons/dist/icons.json";
 import React, { FC, useId } from "react";
+import { renderFeatherElements } from "../../../views/shared/icons/featherElements";
 
 type Props = {
   name: string;
@@ -8,9 +8,9 @@ type Props = {
 const FrostedIcon: FC<Props> = ({ name }) => {
   const rawId = useId();
   const maskId = `frosted-icon-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const markup = icons[name];
+  const elements = renderFeatherElements(name);
 
-  if (!markup) return null;
+  if (!elements) return null;
 
   return (
     <span className="FrostedIcon" aria-hidden="true">
@@ -29,8 +29,9 @@ const FrostedIcon: FC<Props> = ({ name }) => {
               strokeWidth="2.1"
               strokeLinecap="round"
               strokeLinejoin="round"
-              dangerouslySetInnerHTML={{ __html: markup }}
-            />
+            >
+              {elements}
+            </g>
           </mask>
         </defs>
 
@@ -41,8 +42,9 @@ const FrostedIcon: FC<Props> = ({ name }) => {
           strokeWidth="2.1"
           strokeLinecap="round"
           strokeLinejoin="round"
-          dangerouslySetInnerHTML={{ __html: markup }}
-        />
+        >
+          {elements}
+        </g>
 
         <g
           className="FrostedIcon-fallback"
@@ -51,8 +53,9 @@ const FrostedIcon: FC<Props> = ({ name }) => {
           strokeWidth="2.1"
           strokeLinecap="round"
           strokeLinejoin="round"
-          dangerouslySetInnerHTML={{ __html: markup }}
-        />
+        >
+          {elements}
+        </g>
       </svg>
 
       <span
