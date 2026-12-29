@@ -84,11 +84,21 @@ export const importStore = (dump: any): void => {
   if ("backgrounds" in dump) {
     // Version 2 config
     DB.put(db, `widget/default-time`, null);
-    DB.put(db, `widget/default-greeting`, null);
+    DB.put(db, `widget/default-links`, null);
+    DB.put(db, `widget/default-search`, null);
     dump = migrateFrom2(dump);
   } else if (dump.version === 3) {
     // Version 3 config
     delete dump.version;
+    for (const defaultKey of [
+      "widget/default-time",
+      "widget/default-links",
+      "widget/default-search",
+    ] as const) {
+      if (!(defaultKey in dump)) {
+        DB.put(db, defaultKey, null);
+      }
+    }
   } else if (dump.version > 3) {
     // Future version
     throw new TypeError("Settings exported from an newer version of Tabliss");

@@ -2,6 +2,12 @@ import { DB } from "../lib";
 import { importStore } from "./action";
 import { cache, db } from "./state";
 
+const DEFAULT_WIDGET_KEYS = [
+  "widget/default-time",
+  "widget/default-links",
+  "widget/default-search",
+] as const;
+
 /** Check and migrate extension data */
 export const migrate = async (): Promise<void> => {
   const key = "persist:data";
@@ -14,6 +20,22 @@ export const migrate = async (): Promise<void> => {
       clearDangling();
     }
     await browser.storage.sync.remove(key);
+  }
+
+  // If the user already has custom saved widgets, hide any newly introduced
+  // default widgets that weren't part of their saved config.
+  const hasCustomWidgets = Array.from(db.cache.keys()).some(
+    (k) =>
+      k.startsWith("widget/") &&
+      !(DEFAULT_WIDGET_KEYS as readonly string[]).includes(k) &&
+      db.cache.get(k) !== null,
+  );
+  if (hasCustomWidgets) {
+    for (const defaultKey of DEFAULT_WIDGET_KEYS) {
+      if (!db.cache.has(defaultKey)) {
+        DB.put(db, defaultKey, null);
+      }
+    }
   }
 };
 
