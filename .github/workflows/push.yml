@@ -14,14 +14,8 @@ jobs:
       - run: npm ci
       - run: npm test
   build:
-    name: Build ${{ matrix.build_target }}
+    name: Build firefox
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        build_target:
-          - chromium
-          - firefox
-          - web
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,11 +23,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build:${{ matrix.build_target }}
+      - run: npm run build:firefox
         env:
           GIPHY_API_KEY: ${{ secrets.GIPHY_API_KEY }}
           UNSPLASH_API_KEY: ${{ secrets.UNSPLASH_API_KEY }}
       - uses: actions/upload-artifact@v4
         with:
-          name: tabliss-${{ matrix.build_target }}
-          path: dist/${{ matrix.build_target }}
+          name: firefox-extension
+          path: dist/firefox
