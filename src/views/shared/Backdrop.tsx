@@ -12,37 +12,29 @@ const Backdrop: React.FC<Props> = ({
   style = {},
   ...rest
 }) => {
-  // Lag one frame behind to show the animation
-  const [show, setShow] = React.useState(false);
-  React.useEffect(() => {
-    setShow(ready);
-  }, [ready]);
-
   const focus = useValue(db, "focus");
-  // TODO: Consider passing display in via prop
   const background = useValue(db, "background");
-  const { blur, luminosity = 0 } = background.display;
+  const { blur = 0, luminosity = 0 } = background.display;
 
-  style = { ...style };
+  const nextStyle: React.CSSProperties = { ...style };
+  const filters: string[] = [];
 
   if (blur && !focus) {
-    style["filter"] = `blur(${blur}px)`;
-    style["transform"] = `scale(${blur / 500 + 1})`;
+    filters.push(`blur(${blur}px)`);
+    nextStyle.transform = `scale(${blur / 500 + 1})`;
   }
 
   if (luminosity && !focus) {
-    style["opacity"] = 1 - Math.abs(luminosity);
+    filters.push(`brightness(${Math.max(0, 1 + luminosity)})`);
+  }
+
+  if (filters.length > 0) {
+    nextStyle.filter = filters.join(" ");
   }
 
   return (
-    <div
-      className="fullscreen"
-      style={{
-        opacity: show ? 1 : 0,
-        transition: "opacity 150ms ease-in-out",
-      }}
-    >
-      <div style={style} {...rest}>
+    <div className="fullscreen" style={{ opacity: ready ? 1 : 0 }}>
+      <div style={nextStyle} {...rest}>
         {children}
       </div>
     </div>

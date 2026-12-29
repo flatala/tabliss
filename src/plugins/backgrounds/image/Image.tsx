@@ -1,10 +1,12 @@
 import React from "react";
+import { db } from "../../../db/state";
 import { useObjectUrl } from "../../../hooks";
+import { useValue } from "../../../lib/db/react";
 import Backdrop from "../../../views/shared/Backdrop";
 import "./Image.sass";
 import { defaultCache, Props } from "./types";
 
-const savePreview = (url: string, key: string) => {
+const savePreview = (url: string, key: string, luminosity: number) => {
   if (localStorage.getItem("bg-preview-key") === key) return;
 
   const img = new window.Image();
@@ -19,6 +21,9 @@ const savePreview = (url: string, key: string) => {
       canvas.height = height;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
+      if (luminosity) {
+        ctx.filter = `brightness(${Math.max(0, 1 + luminosity)})`;
+      }
       ctx.drawImage(img, 0, 0, width, height);
       const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
       localStorage.setItem("bg-preview", dataUrl);
@@ -36,6 +41,9 @@ const savePreview = (url: string, key: string) => {
 };
 
 const Image: React.FC<Props> = ({ cache = defaultCache }) => {
+  const background = useValue(db, "background");
+  const luminosity = background.display.luminosity ?? 0;
+
   const index = React.useMemo(
     () => Math.floor(Math.random() * cache.length),
     [cache.length],
@@ -44,20 +52,20 @@ const Image: React.FC<Props> = ({ cache = defaultCache }) => {
   const url = useObjectUrl(file);
 
   React.useEffect(() => {
-    if (!file || !url) {
-      if (cache.length === 0) {
-        localStorage.removeItem("bg-preview");
-        localStorage.removeItem("bg-preview-key");
-        document.documentElement.style.backgroundImage = "";
-      }
+    if (cache.length === 0) {
+      savePreview("/wallpaper.png", `default:${luminosity}`, luminosity);
       return;
     }
 
-    const key = `${file.size}:${file.type}:${"lastModified" in file ? file.lastModified : 0}`;
-    savePreview(url, key);
-  }, [cache.length, file, url]);
+    if (!file || !url) return;
 
-  if (!url) {
+    const key = `${file.size}:${file.type}:${
+      "lastModified" in file ? file.lastModified : 0
+    }:${luminosity}`;
+    savePreview(url, key, luminosity);
+  }, [cache.length, file, luminosity, url]);
+
+  if (cache.length === 0) {
     return (
       <Backdrop
         className="Image fullscreen"
@@ -65,6 +73,8 @@ const Image: React.FC<Props> = ({ cache = defaultCache }) => {
       />
     );
   }
+
+  if (!url) return null;
 
   return (
     <Backdrop
