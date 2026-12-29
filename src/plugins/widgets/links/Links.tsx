@@ -3,7 +3,12 @@ import React, { FC } from "react";
 import { useKeyPress, useToggle } from "../../../hooks";
 import { Icon } from "../../../views/shared";
 import Display from "./Display";
-import { Props, defaultData, defaultGlassTransparency } from "./types";
+import {
+  Props,
+  defaultData,
+  defaultGlassTransparency,
+  defaultMaxWidth,
+} from "./types";
 import "./Links.sass";
 
 const Links: FC<Props> = ({ data = defaultData }) => {
@@ -23,6 +28,7 @@ const Links: FC<Props> = ({ data = defaultData }) => {
 
   const layout = data.layout ?? (data.columns > 1 ? "horizontal" : "vertical");
   const glassTransparency = data.glassTransparency ?? defaultGlassTransparency;
+  const maxWidth = data.maxWidth ?? defaultMaxWidth;
 
   return (
     <div
@@ -30,6 +36,7 @@ const Links: FC<Props> = ({ data = defaultData }) => {
       style={
         {
           "--links-glass-transparency": `${glassTransparency}%`,
+          "--links-max-width": `${maxWidth}vw`,
         } as React.CSSProperties
       }
     >

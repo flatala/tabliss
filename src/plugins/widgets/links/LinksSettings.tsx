@@ -15,6 +15,7 @@ import {
   Props,
   defaultData,
   defaultGlassTransparency,
+  defaultMaxWidth,
 } from "./types";
 import "./LinksSettings.sass";
 
@@ -77,6 +78,23 @@ const LinksSettings: FC<Props> = ({ data = defaultData, setData }) => {
           <option value="vertical">Vertical</option>
         </select>
       </label>
+
+      {layout === "horizontal" && (
+        <label>
+          Max width · {data.maxWidth ?? defaultMaxWidth}%
+          <br />
+          <input
+            type="range"
+            min={30}
+            max={100}
+            step={5}
+            value={data.maxWidth ?? defaultMaxWidth}
+            onChange={(event) =>
+              setData({ ...data, maxWidth: event.target.valueAsNumber })
+            }
+          />
+        </label>
+      )}
 
       <label>
         Glass transparency ·{" "}
