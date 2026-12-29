@@ -6,6 +6,10 @@ export function addLink() {
   } as const;
 }
 
+export function addLinks(links: Link[]) {
+  return { type: "ADD_LINKS", data: links } as const;
+}
+
 export function updateLink(index: number, link: Link) {
   return {
     type: "UPDATE_LINK",
@@ -29,6 +33,7 @@ export function reorderLink(index: number, to: number) {
 
 export type Action =
   | ReturnType<typeof addLink>
+  | ReturnType<typeof addLinks>
   | ReturnType<typeof updateLink>
   | ReturnType<typeof removeLink>
   | ReturnType<typeof reorderLink>;

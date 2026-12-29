@@ -1,18 +1,77 @@
 .Links
-    column-gap: 1em
-    display: inline-grid
+    display: inline-flex
+    gap: 0.65rem
+    align-items: center
+    justify-content: center
+
+    &--horizontal
+        flex-direction: row
+        flex-wrap: wrap
+        max-width: min(46rem, calc(100vw - 2rem))
+
+    &--vertical
+        flex-direction: column
+        align-items: stretch
 
     a
-        display: block
-        margin: 0.25em
+        display: inline-flex
+        align-items: center
+        justify-content: center
+        gap: 0.55em
+        margin: 0
+        padding: 0.55em 1.05em
+        border-radius: 999px
+        background: color-mix(in srgb, var(--glass-base-tint), transparent var(--links-glass-transparency, 40%))
+        backdrop-filter: var(--glass-filter)
+        -webkit-backdrop-filter: var(--glass-filter)
+        box-shadow: var(--glass-shadow)
+        color: inherit
+        font-family: inherit
+        font-weight: inherit
+        font-size: 0.8em
+        line-height: 1
         white-space: nowrap
+        transition: background-color 150ms ease, transform 150ms ease
+
+        .LinkText, i
+            opacity: 0.5
+            transition: opacity 150ms ease
+
+        .LinkText
+            display: inline-block
+            position: relative
+            top: -0.04em
 
         &:hover
             text-decoration: none
+            background: color-mix(in srgb, var(--glass-base-tint), transparent max(0%, calc(var(--links-glass-transparency, 40%) - 18%)))
+            transform: translateY(-1px)
 
-        &:hover
-            .LinkText
-                text-decoration: underline
+            .LinkText, i
+                opacity: 0.9
+
+        &:focus-visible
+            outline: 2px solid currentColor
+            outline-offset: 2px
+
+        i
+            display: inline-flex
+            align-items: center
+            justify-content: center
+            flex-shrink: 0
+
+            svg
+                display: block
+                width: 1.05em
+                height: 1.05em
+                filter: none
 
         img
-            height: 1em
+            display: block
+            width: 1.05em
+            height: 1.05em
+            border-radius: 0.2em
+            object-fit: contain
+
+        &:not(:has(.LinkText))
+            padding: 0.65em

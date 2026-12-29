@@ -1,6 +1,115 @@
 .Time
     font-variant-numeric: tabular-nums
-    hr
-        border: 0
-        border-top: 2px solid #ecf0f1
-        margin: 1rem 0
+
+    > .Time
+        font-size: var(--clock-time-size)
+
+    > .ClockDate, > .ClockWeather
+        margin-top: 0.65rem
+        letter-spacing: 0.01em
+
+    > .ClockWeather
+        margin-top: 0.55rem
+        display: inline-flex
+        align-items: center
+        justify-content: center
+        gap: 0.6em
+
+        &-temp
+            display: inline-flex
+            align-items: center
+            gap: 0.3em
+
+    .Digital h1
+        padding: 0.05em 0
+        letter-spacing: -0.02em
+
+    .FrostedText
+        position: relative
+        display: inline-block
+        vertical-align: top
+        line-height: 1
+
+        &-fallback
+            display: inline-block
+
+        &-srOnly
+            position: absolute
+            width: 1px
+            height: 1px
+            padding: 0
+            margin: -1px
+            overflow: hidden
+            clip: rect(0, 0, 0, 0)
+            white-space: nowrap
+            border: 0
+
+        &-svg
+            position: absolute
+            inset: 0
+            z-index: 0
+            display: block
+            overflow: visible
+            pointer-events: none
+            filter: none
+
+        &-shadow
+            fill: rgba(0, 0, 0, 0.22)
+            filter: blur(12px)
+
+        &-glass
+            position: absolute
+            inset: 0
+            z-index: 1
+            pointer-events: none
+            background: color-mix(in srgb, var(--glass-base-tint), transparent var(--clock-glass-transparency))
+            backdrop-filter: var(--glass-filter)
+            -webkit-backdrop-filter: var(--glass-filter)
+
+        @media (forced-colors: active)
+            width: auto !important
+            height: auto !important
+
+            &-srOnly
+                position: static
+                width: auto
+                height: auto
+                margin: 0
+                overflow: visible
+                clip: auto
+
+            &-svg, &-glass
+                display: none
+
+    .FrostedIcon
+        position: relative
+        top: 0.22em
+        display: inline-block
+        width: 0.85em
+        height: 0.85em
+        flex-shrink: 0
+
+        &-svg
+            position: absolute
+            inset: 0
+            z-index: 0
+            width: 100%
+            height: 100%
+            display: block
+            overflow: visible
+            pointer-events: none
+            filter: none
+
+        &-shadow
+            stroke: rgba(0, 0, 0, 0.22)
+            filter: blur(4px)
+
+        &-fallback
+            opacity: 0
+
+        @media (forced-colors: active)
+            &-shadow, .FrostedText-glass
+                display: none
+
+            &-fallback
+                opacity: 1

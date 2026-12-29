@@ -3,7 +3,7 @@ import React, { FC } from "react";
 import { useKeyPress, useToggle } from "../../../hooks";
 import { Icon } from "../../../views/shared";
 import Display from "./Display";
-import { Props, defaultData } from "./types";
+import { Props, defaultData, defaultGlassTransparency } from "./types";
 import "./Links.sass";
 
 const Links: FC<Props> = ({ data = defaultData }) => {
@@ -21,14 +21,17 @@ const Links: FC<Props> = ({ data = defaultData }) => {
     ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
   );
 
+  const layout = data.layout ?? (data.columns > 1 ? "horizontal" : "vertical");
+  const glassTransparency = data.glassTransparency ?? defaultGlassTransparency;
+
   return (
     <div
-      className="Links"
-      style={{
-        gridTemplateColumns:
-          data.visible || visible ? "1fr ".repeat(data.columns) : "1fr",
-        textAlign: data.columns > 1 ? "left" : "inherit",
-      }}
+      className={`Links Links--${layout}`}
+      style={
+        {
+          "--links-glass-transparency": `${glassTransparency}%`,
+        } as React.CSSProperties
+      }
     >
       {data.visible || visible ? (
         data.links.map((link, index) => (

@@ -37,18 +37,25 @@ export interface WidgetState {
   display: WidgetDisplay;
 }
 
+export type WidgetAlign = "left" | "centre" | "right";
+
 export interface WidgetDisplay {
   colour?: string;
   fontFamily?: string;
   fontSize?: number;
   fontWeight?: number;
   position: WidgetPosition;
+  align?: WidgetAlign;
+  y?: number;
 }
 
 export type WidgetPosition =
   | "topLeft"
   | "topCentre"
   | "topRight"
+  | "upperLeft"
+  | "upperCentre"
+  | "upperRight"
   | "middleLeft"
   | "middleCentre"
   | "middleRight"

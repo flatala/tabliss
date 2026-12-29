@@ -1,4 +1,5 @@
 import React from "react";
+import { UiContext } from "../../contexts/ui";
 import { WidgetDisplay as WidgetDisplayType } from "../../db/state";
 import PositionInput from "./PositionInput";
 import "./WidgetDisplay.css";
@@ -9,12 +10,24 @@ type Props = {
 };
 
 const WidgetDisplay: React.FC<Props> = ({ display, onChange }) => {
+  const { setArranging } = React.useContext(UiContext);
+
   return (
     <div className="WidgetDisplay">
       <PositionInput
         value={display.position}
-        onChange={(position) => onChange({ position })}
+        onChange={(position) =>
+          onChange({ position, align: undefined, y: undefined })
+        }
       />
+
+      <button
+        type="button"
+        className="button button--secondary"
+        onClick={() => setArranging(true)}
+      >
+        Drag to arrange
+      </button>
 
       <label>
         Size

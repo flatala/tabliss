@@ -2,19 +2,27 @@
     display: grid
     position: absolute
     top: calc(100% + 0.35rem)
+    z-index: 1
+    box-sizing: border-box
     width: 100%
-    background: rgba(0, 0, 0, 0.65)
-    border-radius: 0.75rem
+    padding: 0.3rem
+    border-radius: 1rem
+    background: var(--glass-menu)
+    backdrop-filter: var(--glass-filter)
+    box-shadow: var(--glass-shadow)
 
     input
-        color: inherit
+        min-width: 0
         cursor: pointer
-        padding: 0.35em 0.75em
-        border-radius: inherit
+        padding: 0.35rem 0.75rem
+        border-radius: 0.7rem
+        font-size: 0.8em
+        text-align: start
+        overflow: hidden
+        text-overflow: ellipsis
 
     .active
-        text-decoration: underline
+        background: var(--glass-highlight)
 
-.light
-    .Suggestions
-        background: rgba(255, 255, 255, 0.75)
+        @media (forced-colors: active)
+            text-decoration: underline

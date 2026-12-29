@@ -8,6 +8,9 @@ export function reducer(state: State, action: Action) {
     case "ADD_LINK":
       return state.concat({ url: "https://" });
 
+    case "ADD_LINKS":
+      return state.concat(action.data);
+
     case "REMOVE_LINK":
       return state.filter((_, index) => index !== action.data.index);
 

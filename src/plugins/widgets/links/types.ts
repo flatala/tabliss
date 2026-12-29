@@ -6,8 +6,14 @@ export type Link = {
   url: string;
 };
 
+export type Layout = "horizontal" | "vertical";
+
+export const defaultGlassTransparency = 40;
+
 export type Data = {
   columns: number;
+  layout?: Layout;
+  glassTransparency?: number;
   links: Link[];
   visible: boolean;
   linkOpenStyle: boolean;
@@ -15,8 +21,10 @@ export type Data = {
 
 export type Props = API<Data>;
 
-export const defaultData = {
+export const defaultData: Data = {
   columns: 1,
+  layout: "horizontal",
+  glassTransparency: defaultGlassTransparency,
   links: [{ url: "https://tabliss.io" }],
   visible: true,
   linkOpenStyle: false,

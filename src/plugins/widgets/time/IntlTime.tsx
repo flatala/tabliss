@@ -20,13 +20,13 @@ type Props = {
  * Code based on: https://github.com/mattermost/mattermost-webapp/pull/5138
  * Tabliss issue: https://github.com/joelshepherd/tabliss/issues/231
  */
-const IntlTime: React.FC<Props> = ({
+export function useFormattedTime({
   hour12,
   showMinutes,
   showSeconds,
   showDayPeriod = true,
   time,
-}) => {
+}: Props): string {
   const locale = useValue(db, "locale");
 
   // Time formatter config
@@ -43,20 +43,20 @@ const IntlTime: React.FC<Props> = ({
 
   if (showDayPeriod) {
     // Return normal time if showing timePeriod
-    return <>{formater.format(time)}</>;
-  } else {
-    // Remove timePeriod from string
-    // Returns the date broken down into parts
-    return (
-      <>
-        {formater
-          .formatToParts(time)
-          .filter((part) => part.type !== "dayPeriod") // Removes day period from the array
-          .map((part) => part.value) // Converts array of objects to array of strings
-          .join("")}
-      </>
-    );
+    return formater.format(time);
   }
+
+  // Remove timePeriod from string
+  // Returns the date broken down into parts
+  return formater
+    .formatToParts(time)
+    .filter((part) => part.type !== "dayPeriod") // Removes day period from the array
+    .map((part) => part.value) // Converts array of objects to array of strings
+    .join("");
+}
+
+const IntlTime: React.FC<Props> = (props) => {
+  return <>{useFormattedTime(props)}</>;
 };
 
 export default IntlTime;

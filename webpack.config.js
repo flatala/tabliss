@@ -42,6 +42,13 @@ const config = {
         },
       },
       {
+        test: /\.woff2$/,
+        type: "asset/resource",
+        generator: {
+          filename: isWeb ? "fonts/[name].[contenthash:12][ext]" : "fonts/[name][ext]",
+        },
+      },
+      {
         test: /\.sass$/,
         use: [MiniCssExtractPlugin.loader, "css-loader", "sass-loader"],
       },

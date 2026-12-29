@@ -2,11 +2,12 @@ import icons from "feather-icons/dist/icons.json";
 import React, { FC } from "react";
 
 import {
+  DownIcon,
   IconButton,
   RemoveIcon,
-  DownIcon,
   UpIcon,
 } from "../../../views/shared";
+import LinkIcon from "./LinkIcon";
 import { Link } from "./types";
 
 type Props = Link & {
@@ -19,54 +20,53 @@ type Props = Link & {
 
 const iconList = Object.keys(icons);
 
-const Input: FC<Props> = (props) => (
-  <div className="LinkInput">
-    <h5>
-      <div className="title--buttons">
-        <IconButton onClick={props.onRemove} title="Remove link">
-          <RemoveIcon />
-        </IconButton>
-        {props.onMoveDown && (
-          <IconButton onClick={props.onMoveDown} title="Move link down">
-            <DownIcon />
-          </IconButton>
-        )}
-        {props.onMoveUp && (
-          <IconButton onClick={props.onMoveUp} title="Move link up">
-            <UpIcon />
-          </IconButton>
-        )}
-      </div>
-
-      {props.number <= 9 ? `Keyboard shortcut ${props.number}` : "Shortcut"}
-    </h5>
+const Input: FC<Props> = ({
+  icon,
+  name,
+  number,
+  url,
+  onChange,
+  onMoveUp,
+  onMoveDown,
+  onRemove,
+}) => (
+  <div className="LinkInput" role="group" aria-label={`Link ${number}`}>
+    <span
+      className="LinkInput-preview"
+      title={number <= 9 ? `Keyboard shortcut ${number}` : undefined}
+    >
+      <LinkIcon icon={icon} url={url} />
+    </span>
 
     <label>
       URL
       <input
         type="url"
-        value={props.url}
-        onChange={(event) => props.onChange({ url: event.target.value })}
+        value={url}
+        onChange={(event) => onChange({ url: event.target.value })}
       />
     </label>
 
     <label>
-      Name <span className="text--grey">(optional)</span>
+      Name
       <input
         type="text"
-        value={props.name}
-        onChange={(event) => props.onChange({ name: event.target.value })}
+        value={name ?? ""}
+        onChange={(event) => onChange({ name: event.target.value })}
       />
     </label>
 
     <label>
-      Icon <span className="text--grey">(optional)</span>
+      Logo
       <select
-        value={props.icon}
-        onChange={(event) => props.onChange({ icon: event.target.value })}
+        value={icon ?? ""}
+        onChange={(event) => onChange({ icon: event.target.value })}
       >
-        <option value={""}>None</option>
-        <option value="_favicon">Website Icon</option>
+        <option value="">None</option>
+        <option value="_favicon">Website logo</option>
+        <optgroup label="Custom Icons">
+          <option value="_openai">OpenAI</option>
+        </optgroup>
         <optgroup label="Feather Icons">
           {iconList.map((key) => (
             <option key={key}>{key}</option>
@@ -75,7 +75,31 @@ const Input: FC<Props> = (props) => (
       </select>
     </label>
 
-    <hr />
+    <div className="LinkInput-actions">
+      <button
+        type="button"
+        className="button--icon"
+        onClick={onMoveUp}
+        disabled={!onMoveUp}
+        aria-label="Move link up"
+        title="Move link up"
+      >
+        <UpIcon />
+      </button>
+      <button
+        type="button"
+        className="button--icon"
+        onClick={onMoveDown}
+        disabled={!onMoveDown}
+        aria-label="Move link down"
+        title="Move link down"
+      >
+        <DownIcon />
+      </button>
+      <IconButton onClick={onRemove} title="Remove link">
+        <RemoveIcon />
+      </IconButton>
+    </div>
   </div>
 );
 

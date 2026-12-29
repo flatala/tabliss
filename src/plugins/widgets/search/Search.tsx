@@ -1,6 +1,7 @@
-import React, { FC, useMemo, useRef, useState } from "react";
+import React, { FC, useRef, useState } from "react";
 import { defineMessages, useIntl } from "react-intl";
 
+import { engines } from "./engines";
 import { getSuggestions } from "./getSuggestions";
 import Suggestions from "./Suggestions";
 import { Props, defaultData } from "./types";
@@ -8,6 +9,11 @@ import { buildUrl, getSearchUrl, getSuggestUrl } from "./utils";
 import "./Search.sass";
 
 const messages = defineMessages({
+  enginePlaceholder: {
+    id: "plugins.search.searchEnginePrompt",
+    defaultMessage: "Search {engine}",
+    description: "Search box placeholder naming the configured search engine",
+  },
   placeholder: {
     id: "plugins.search.placeholder",
     description: "Placeholder text to show in the search box before typing",
@@ -23,10 +29,10 @@ const Search: FC<Props> = ({ data = defaultData }) => {
   const [suggestions, setSuggestions] = useState<string[]>();
 
   const intl = useIntl();
-  const placeholder = useMemo(
-    () => intl.formatMessage(messages.placeholder),
-    [intl],
-  );
+  const engine = engines.find(({ key }) => key === data.searchEngine);
+  const placeholder = engine
+    ? intl.formatMessage(messages.enginePlaceholder, { engine: engine.name })
+    : intl.formatMessage(messages.placeholder);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     previousValue.current = event.target.value;
@@ -98,6 +104,7 @@ const Search: FC<Props> = ({ data = defaultData }) => {
         autoFocus
         defaultValue=""
         placeholder={placeholder}
+        aria-label={placeholder}
         ref={searchInput}
         tabIndex={1}
         type="text"

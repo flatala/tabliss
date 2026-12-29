@@ -1,24 +1,37 @@
 .Search
     display: block
     position: relative
+    width: min(40rem, calc(100vw - 2rem))
 
     input
-        background-color: transparent
+        background: transparent
         border: 0
+        color: inherit
         font-family: inherit
-        font-size: 1.1em
-        text-align: center
-        text-shadow: inherit
+        font-weight: inherit
+        text-shadow: none
 
     > input
         box-sizing: border-box
-        margin: 0
         width: 100%
-        padding: 0.45em 0.9em
-        color: inherit
-        border: 1px solid currentColor
-        border-radius: 0.75rem
+        margin: 0
+        padding: 0.65rem 1.15rem
+        border-radius: 999px
+        background: var(--glass-tint)
+        backdrop-filter: var(--glass-filter)
+        box-shadow: var(--glass-shadow)
+        font-size: 0.8em
+        text-align: center
 
-    input:focus-visible
-        outline: 2px solid currentColor
-        outline-offset: 2px
+        &::placeholder
+            color: inherit
+            opacity: 0.8
+
+        &:focus
+            outline: none
+            background-color: var(--glass-focus)
+
+        @media (forced-colors: active)
+            &:focus-visible
+                outline: 2px solid Highlight
+                outline-offset: 2px

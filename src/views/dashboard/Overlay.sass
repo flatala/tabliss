@@ -2,32 +2,47 @@
     position: absolute
     top: 0
     left: 0
-    margin: 0.5rem
-    padding: 0.5rem
-    border-radius: 1.25rem
-    transition: all 0.25s ease-out
-    font-size: 1.1rem
+    display: inline-flex
+    align-items: center
+    gap: 0.15rem
+    margin: 0.65rem
+    padding: 0.3rem 0.4rem
+    border-radius: 999px
+    background: transparent
+    transition: background-color 180ms ease, backdrop-filter 180ms ease, box-shadow 180ms ease
+    font-size: 1.05rem
 
     .on-hover
         opacity: 0
-        transition: all 0.25s ease-out
+        pointer-events: none
+        transition: opacity 180ms ease
 
     &:hover
-        opacity: 1
-        background-color: rgba(0, 0, 0, 0.65)
+        background: var(--glass-tint)
+        backdrop-filter: var(--glass-filter)
+        -webkit-backdrop-filter: var(--glass-filter)
+        box-shadow: var(--glass-shadow)
 
         .on-hover
             opacity: 1
-
-        svg
-            color: #3498db
-            filter: none
+            pointer-events: auto
 
     a, span
-        margin: 0 0.25em
+        display: inline-flex
+        align-items: center
+        justify-content: center
+        padding: 0.35rem
+        border-radius: 999px
+        color: inherit
+        transition: background-color 150ms ease, opacity 150ms ease
 
-    svg, i
-        transition: stroke 0.25s ease-out
+        svg
+            opacity: 0.55
+            filter: none
+            transition: opacity 150ms ease
 
-.light .Overlay:hover
-    background-color: rgba(255, 255, 255, 0.65)
+    a:hover
+        background: var(--glass-highlight)
+
+        svg
+            opacity: 0.95

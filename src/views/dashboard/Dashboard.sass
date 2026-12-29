@@ -1,4 +1,11 @@
 .Dashboard
+    --glass-tint: rgba(15, 23, 42, 0.38)
+    --glass-base-tint: rgba(15, 23, 42, 0.68)
+    --glass-focus: rgba(15, 23, 42, 0.58)
+    --glass-menu: rgba(15, 23, 42, 0.78)
+    --glass-highlight: rgba(255, 255, 255, 0.14)
+    --glass-filter: blur(20px) saturate(155%)
+    --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.16)
     overflow: hidden
 
     svg
@@ -14,6 +21,11 @@
             opacity: 0.5
 
     &.light
+        --glass-tint: rgba(255, 255, 255, 0.48)
+        --glass-base-tint: rgba(255, 255, 255, 0.78)
+        --glass-focus: rgba(255, 255, 255, 0.72)
+        --glass-menu: rgba(255, 255, 255, 0.88)
+        --glass-highlight: rgba(15, 23, 42, 0.1)
         background-color: white
         color: #111
         .theme-fill

@@ -1,4 +1,8 @@
 import { API } from "../../types";
+import { Cache as WeatherCache } from "../weather/types";
+
+export const defaultClockSize = 100;
+export const defaultGlassTransparency = 40;
 
 type Data = {
   hour12: boolean;
@@ -9,9 +13,19 @@ type Data = {
   showDayPeriod?: boolean;
   timeZone: string | null;
   name?: string;
+  timeSize?: number;
+  dateSize?: number;
+  glassTransparency?: number;
+  showWeather?: boolean;
+  latitude?: number;
+  longitude?: number;
+  locationName?: string;
+  weatherUnits?: "si" | "us";
 };
 
-export type Props = API<Data>;
+export type Cache = WeatherCache;
+
+export type Props = API<Data, Cache>;
 
 export const defaultData: Data = {
   mode: "digital",
@@ -21,4 +35,6 @@ export const defaultData: Data = {
   showSeconds: false,
   showDayPeriod: true,
   timeZone: null,
+  showWeather: false,
+  weatherUnits: "si",
 };

@@ -42,10 +42,12 @@ const Overlay: React.FC = () => {
   const translated = useFormatMessages(messages);
   const focus = useValue(db, "focus");
   const { errors } = React.useContext(ErrorContext);
-  const { pending, toggleErrors, toggleSettings } = React.useContext(UiContext);
+  const { arranging, pending, toggleArranging, toggleErrors, toggleSettings } =
+    React.useContext(UiContext);
 
   useKeyPress(toggleFocus, ["w"]);
   useKeyPress(toggleSettings, ["s"]);
+  useKeyPress(toggleArranging, ["l"]);
 
   // Hooks inside a condition? Works because the condition always resolves the same
   const [isFullscreen, handleToggleFullscreen] = useFullscreen();
@@ -68,6 +70,14 @@ const Overlay: React.FC = () => {
           <Icon name="zap" />
         </span>
       ) : null}
+
+      <a
+        className={arranging ? "" : "on-hover"}
+        onClick={toggleArranging}
+        title="Arrange widgets (L)"
+      >
+        <Icon name="move" />
+      </a>
 
       <a
         className={focus ? "" : "on-hover"}

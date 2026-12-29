@@ -1,6 +1,7 @@
 import React, { FC } from "react";
 
-import IntlTime from "./IntlTime";
+import FrostedText from "./FrostedText";
+import { useFormattedTime } from "./IntlTime";
 
 type Props = {
   hour12: boolean;
@@ -8,14 +9,19 @@ type Props = {
   showSeconds: boolean;
   showDayPeriod: boolean;
   time: Date;
+  sizeKey?: number;
 };
 
-const Digital: FC<Props> = (props) => (
-  <div className="Time Digital">
-    <h1>
-      <IntlTime {...props} />
-    </h1>
-  </div>
-);
+const Digital: FC<Props> = ({ sizeKey, ...props }) => {
+  const text = useFormattedTime(props);
+
+  return (
+    <div className="Time Digital">
+      <h1>
+        <FrostedText text={text} sizeKey={sizeKey} />
+      </h1>
+    </div>
+  );
+};
 
 export default Digital;

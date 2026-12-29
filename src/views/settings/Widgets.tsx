@@ -29,11 +29,13 @@ const Widgets: React.FC = () => {
           <option disabled value="">
             Add a new widget
           </option>
-          {widgetConfigs.map((plugin) => (
-            <option key={plugin.key} value={plugin.key}>
-              {plugin.name}
-            </option>
-          ))}
+          {widgetConfigs
+            .filter((plugin) => plugin.key !== "widget/weather")
+            .map((plugin) => (
+              <option key={plugin.key} value={plugin.key}>
+                {plugin.name}
+              </option>
+            ))}
         </select>
       </label>
 

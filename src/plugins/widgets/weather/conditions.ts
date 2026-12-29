@@ -23,11 +23,11 @@ export const weatherCodes: Record<number, string> = {
   1: "sun", // mainly clear // TODO: or moon
   2: "cloud", // party cloudy
   3: "cloud", // overcast
-  45: "cloud-rain", // fog
-  48: "cloud-rain", // depositing rime fog
-  51: "cloud-rain", // light drizzle
-  53: "cloud-rain", // moderate drizzle
-  55: "cloud-rain", // heavy drizzle
+  45: "cloud", // fog
+  48: "cloud", // depositing rime fog
+  51: "cloud-drizzle", // light drizzle
+  53: "cloud-drizzle", // moderate drizzle
+  55: "cloud-drizzle", // heavy drizzle
   56: "cloud-rain", // light freezing drizzle
   57: "cloud-rain", // heavy freezing drizzle
   61: "cloud-rain", // light rain
