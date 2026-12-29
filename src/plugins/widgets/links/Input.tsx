@@ -7,6 +7,7 @@ import {
   RemoveIcon,
   UpIcon,
 } from "../../../views/shared";
+import { customIcons } from "./customIcons";
 import LinkIcon from "./LinkIcon";
 import { Link } from "./types";
 
@@ -64,8 +65,12 @@ const Input: FC<Props> = ({
       >
         <option value="">None</option>
         <option value="_favicon">Website logo</option>
-        <optgroup label="Custom Icons">
-          <option value="_openai">OpenAI</option>
+        <optgroup label="AI & Custom Icons">
+          {customIcons.map((item) => (
+            <option key={item.key} value={item.key}>
+              {item.label}
+            </option>
+          ))}
         </optgroup>
         <optgroup label="Feather Icons">
           {iconList.map((key) => (
