@@ -4,10 +4,13 @@
   "short_name": "New Tab",
   "version": "2.6.0",
   "description": "Minimal frosted-glass New Tab page.",
-  "applications": {
+  "browser_specific_settings": {
     "gecko": {
-      "id": "extension@tabliss.io",
-      "strict_min_version": "54.0"
+      "id": "newtab@flatala.dev",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
   "chrome_settings_overrides": {
