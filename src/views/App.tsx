@@ -31,10 +31,8 @@ const Root: React.FC = () => {
 
   const pushError = usePushError();
   const handleError =
-    (message: string, showError: boolean) => (error: Error) => {
+    (message: string, showError: boolean) => () => {
       pushError({ message });
-      console.error(error);
-      console.error("Caused by:", error.cause);
       if (showError) setError(true);
     };
 

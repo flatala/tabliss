@@ -40,13 +40,11 @@ export const migrate = BUILD_TARGET === "web" ? migrateWeb : migrateExtension;
 /** Migrate cache data */
 const migrateCache = (): void => {
   const open = indexedDB.open("tabliss", 3);
-  open.onerror = console.error;
   open.onsuccess = () => {
     const read = open.result
       .transaction("cache")
       .objectStore("cache")
       .get("persist:cache");
-    read.onerror = console.error;
     read.onsuccess = () => {
       const data: Record<string, unknown> = read.result;
       const used = findUsedIds();

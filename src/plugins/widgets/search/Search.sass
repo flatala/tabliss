@@ -7,14 +7,18 @@
         border: 0
         font-family: inherit
         font-size: 1.1em
-        outline: none
-        padding: 0.15em 0
         text-align: center
         text-shadow: inherit
 
     > input
-        margin: 1rem 0
+        box-sizing: border-box
+        margin: 0
         width: 100%
-        border-bottom-style: solid
-        border-bottom-width: 2px
+        padding: 0.45em 0.9em
+        color: inherit
+        border: 1px solid currentColor
+        border-radius: 0.75rem
 
+    input:focus-visible
+        outline: 2px solid currentColor
+        outline-offset: 2px

@@ -8,7 +8,7 @@
 
 ## Usage
 
-Install dependencies with `npm install` before running the following scripts.
+Use Node.js 22.15 or later in the 22.x series, or Node.js 24 and later. Install dependencies with `npm install` before running the following scripts.
 
 - `npm run dev[:target]` Local development server
 - `npm run build[:target]` Production build
