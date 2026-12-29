@@ -37,7 +37,7 @@ const snapHorizontal = (clientX: number): WidgetAlign => {
 };
 
 const clampY = (percent: number): number =>
-  Math.min(96, Math.max(4, Math.round(percent * 10) / 10));
+  Math.min(100, Math.max(0, Math.round(percent * 10) / 10));
 
 const Widgets: React.FC = () => {
   const focus = useValue(db, "focus");
