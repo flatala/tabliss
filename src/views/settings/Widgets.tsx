@@ -4,11 +4,13 @@ import { addWidget, removeWidget, reorderWidget } from "../../db/action";
 import { selectWidgets } from "../../db/select";
 import { db } from "../../db/state";
 import { useSelector } from "../../lib/db/react";
-import { widgetConfigs } from "../../plugins";
+import { hasConfig, widgetConfigs } from "../../plugins";
 import Widget from "./Widget";
 
 const Widgets: React.FC = () => {
-  const widgets = useSelector(db, selectWidgets);
+  const widgets = useSelector(db, selectWidgets).filter((widget) =>
+    hasConfig(widget.key),
+  );
 
   return (
     <div>
@@ -29,13 +31,11 @@ const Widgets: React.FC = () => {
           <option disabled value="">
             Add a new widget
           </option>
-          {widgetConfigs
-            .filter((plugin) => plugin.key !== "widget/weather")
-            .map((plugin) => (
-              <option key={plugin.key} value={plugin.key}>
-                {plugin.name}
-              </option>
-            ))}
+          {widgetConfigs.map((plugin) => (
+            <option key={plugin.key} value={plugin.key}>
+              {plugin.name}
+            </option>
+          ))}
         </select>
       </label>
 

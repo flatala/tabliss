@@ -25,7 +25,7 @@ export const defaultData: Data = {
   columns: 1,
   layout: "horizontal",
   glassTransparency: defaultGlassTransparency,
-  links: [{ url: "https://tabliss.io" }],
+  links: [{ url: "https://example.com" }],
   visible: true,
   linkOpenStyle: false,
 };

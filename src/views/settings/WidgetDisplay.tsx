@@ -1,7 +1,6 @@
 import React from "react";
 import { UiContext } from "../../contexts/ui";
 import { WidgetDisplay as WidgetDisplayType } from "../../db/state";
-import PositionInput from "./PositionInput";
 import "./WidgetDisplay.css";
 
 type Props = {
@@ -14,13 +13,6 @@ const WidgetDisplay: React.FC<Props> = ({ display, onChange }) => {
 
   return (
     <div className="WidgetDisplay">
-      <PositionInput
-        value={display.position}
-        onChange={(position) =>
-          onChange({ position, align: undefined, y: undefined })
-        }
-      />
-
       <button
         type="button"
         className="button button--secondary"
@@ -34,7 +26,7 @@ const WidgetDisplay: React.FC<Props> = ({ display, onChange }) => {
         <br />
         <input
           type="range"
-          value={display.fontSize}
+          value={display.fontSize ?? 24}
           min="2"
           max="100"
           step="2"

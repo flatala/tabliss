@@ -5,12 +5,9 @@ const { CleanWebpackPlugin } = require("clean-webpack-plugin");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
-const workbox = require("workbox-webpack-plugin");
 const webpack = require("webpack");
 
-const buildTarget = process.env.BUILD_TARGET || "web";
 const isProduction = process.env.NODE_ENV === "production";
-const isWeb = buildTarget === "web";
 const version = require("./package.json").version;
 
 const config = {
@@ -19,9 +16,9 @@ const config = {
     main: ["normalize.css", "./src/styles.sass", "./src/main.tsx"],
   },
   output: {
-    path: path.resolve("dist", buildTarget),
+    path: path.resolve("dist", "firefox"),
     publicPath: "/",
-    filename: isWeb ? "[name].[contenthash:12].js" : "[name].js",
+    filename: "[name].js",
   },
   mode: isProduction ? "production" : "development",
   resolve: {
@@ -38,14 +35,14 @@ const config = {
         loader: "url-loader",
         options: {
           limit: 10000,
-          name: isWeb ? "[name].[contenthash:12].[ext]" : "[name].[ext]",
+          name: "[name].[ext]",
         },
       },
       {
         test: /\.woff2$/,
         type: "asset/resource",
         generator: {
-          filename: isWeb ? "fonts/[name].[contenthash:12][ext]" : "fonts/[name][ext]",
+          filename: "fonts/[name][ext]",
         },
       },
       {
@@ -69,26 +66,28 @@ const config = {
       patterns: [
         { from: "target/shared" },
         {
-          from: `target/${buildTarget}`,
-          filter: (path) => !path.includes("index.html"),
+          from: "target/firefox",
+          filter: (filePath) => !filePath.includes("index.html"),
         },
       ],
     }),
     new HtmlWebpackPlugin({
-      template: `./target/${buildTarget}/index.html`,
+      template: "./target/firefox/index.html",
     }),
     new MiniCssExtractPlugin({
-      filename: isWeb ? "[name].[contenthash:12].css" : "[name].css",
+      filename: "[name].css",
     }),
     new webpack.DefinePlugin({
-      BUILD_TARGET: JSON.stringify(buildTarget),
       DEV: JSON.stringify(!isProduction),
       GIPHY_API_KEY: JSON.stringify(process.env.GIPHY_API_KEY),
       VERSION: JSON.stringify(version),
       UNSPLASH_API_KEY: JSON.stringify(process.env.UNSPLASH_API_KEY),
     }),
+    new webpack.ProvidePlugin({
+      browser: "webextension-polyfill",
+    }),
   ],
-  devtool: isWeb || !isProduction ? "source-map" : false,
+  devtool: !isProduction ? "source-map" : false,
   stats: {
     warnings: false,
   },
@@ -99,23 +98,6 @@ if (isProduction) {
     new webpack.LoaderOptionsPlugin({
       minimize: true,
       debug: false,
-    }),
-  );
-}
-
-if (!isWeb) {
-  config.plugins.push(
-    new webpack.ProvidePlugin({
-      browser: "webextension-polyfill",
-    }),
-  );
-}
-
-if (isWeb && isProduction) {
-  config.plugins.push(
-    new workbox.GenerateSW({
-      cacheId: "tabliss-cache",
-      dontCacheBustURLsMatching: /\.\w{12}\./,
     }),
   );
 }

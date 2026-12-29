@@ -1,53 +1,45 @@
 import React from "react";
-import { WidgetAlign, WidgetPosition, WidgetState } from "../../db/state";
+import { WidgetAlign, WidgetState } from "../../db/state";
 import { getConfig } from "../../plugins";
 import Plugin from "../shared/Plugin";
 import "./Slot.sass";
 import Widget from "./Widget";
 
 type Props = {
-  position?: WidgetPosition;
-  align?: WidgetAlign;
-  y?: number;
+  align: WidgetAlign;
+  y: number;
   arranging?: boolean;
-  draggingId?: string | null;
+  dragging?: boolean;
   onWidgetDragStart?: (
     widget: WidgetState,
     event: React.PointerEvent<HTMLDivElement>,
   ) => void;
-  widgets: WidgetState[];
+  widget: WidgetState;
 };
 
 const Slot: React.FC<Props> = ({
   align,
   arranging,
-  draggingId,
+  dragging,
   onWidgetDragStart,
-  position,
-  widgets,
+  widget,
   y,
 }) => {
-  const isFree = y !== undefined;
-  const className = isFree
-    ? `Slot Slot--free align-${align ?? "centre"}`
-    : `Slot ${position}`;
+  const { display, id, key } = widget;
 
   return (
-    <div className={className} style={isFree ? { top: `${y}%` } : undefined}>
-      {widgets.map((widget) => {
-        const { display, id, key } = widget;
-        return (
-          <Widget
-            key={id}
-            {...display}
-            arranging={arranging}
-            dragging={draggingId === id}
-            onDragStart={(event) => onWidgetDragStart?.(widget, event)}
-          >
-            <Plugin id={id} component={getConfig(key).dashboardComponent} />
-          </Widget>
-        );
-      })}
+    <div
+      className={`Slot Slot--free align-${align}`}
+      style={{ top: `${y}%` }}
+    >
+      <Widget
+        {...display}
+        arranging={arranging}
+        dragging={dragging}
+        onDragStart={(event) => onWidgetDragStart?.(widget, event)}
+      >
+        <Plugin id={id} component={getConfig(key).dashboardComponent} />
+      </Widget>
     </div>
   );
 };

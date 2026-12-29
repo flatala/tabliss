@@ -1,11 +1,9 @@
-import React, { FC, useRef, useState } from "react";
+import React, { FC, useRef } from "react";
 import { defineMessages, useIntl } from "react-intl";
 
 import { engines } from "./engines";
-import { getSuggestions } from "./getSuggestions";
-import Suggestions from "./Suggestions";
 import { Props, defaultData } from "./types";
-import { buildUrl, getSearchUrl, getSuggestUrl } from "./utils";
+import { buildUrl, getSearchUrl } from "./utils";
 import "./Search.sass";
 
 const messages = defineMessages({
@@ -23,10 +21,6 @@ const messages = defineMessages({
 
 const Search: FC<Props> = ({ data = defaultData }) => {
   const searchInput = useRef<HTMLInputElement>(null);
-  const previousValue = useRef("");
-
-  const [active, setActive] = useState<number>();
-  const [suggestions, setSuggestions] = useState<string[]>();
 
   const intl = useIntl();
   const engine = engines.find(({ key }) => key === data.searchEngine);
@@ -34,68 +28,12 @@ const Search: FC<Props> = ({ data = defaultData }) => {
     ? intl.formatMessage(messages.enginePlaceholder, { engine: engine.name })
     : intl.formatMessage(messages.placeholder);
 
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    previousValue.current = event.target.value;
-
-    if (BUILD_TARGET === "web") {
-      const suggestUrl = getSuggestUrl(data.suggestionsEngine);
-      if (suggestUrl) {
-        getSuggestions(event.target.value, suggestUrl).then((suggestions) => {
-          setSuggestions(suggestions.slice(0, data.suggestionsQuantity));
-          setActive(undefined);
-        });
-      }
-    }
-  };
-
-  const handleKeyUp = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (!suggestions) {
-      return;
-    }
-
-    event.preventDefault();
-
-    switch (event.key) {
-      case "ArrowUp":
-        const upTo = !active ? suggestions.length - 1 : active - 1;
-        searchInput.current!.value = suggestions[upTo];
-        setActive(upTo);
-        break;
-
-      case "ArrowDown":
-        const downTo =
-          active === undefined || active === suggestions.length - 1
-            ? 0
-            : active + 1;
-        searchInput.current!.value = suggestions[downTo];
-        setActive(downTo);
-        break;
-
-      case "Escape":
-        if (active) {
-          setActive(undefined);
-          searchInput.current!.value = previousValue.current;
-        } else if (suggestions) {
-          setSuggestions(undefined);
-        }
-        break;
-    }
-  };
-
-  const handleSelect = (suggestion: string) => {
-    searchInput.current!.value = suggestion;
-    search();
-  };
-
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    search();
-  };
+    if (!searchInput.current) return;
 
-  const search = () => {
-    document.location.assign(
-      buildUrl(searchInput.current!.value, getSearchUrl(data.searchEngine)),
-    );
+    const searchUrl = getSearchUrl(data.searchEngine);
+    document.location.assign(buildUrl(searchInput.current.value, searchUrl));
   };
 
   return (
@@ -108,18 +46,7 @@ const Search: FC<Props> = ({ data = defaultData }) => {
         ref={searchInput}
         tabIndex={1}
         type="text"
-        onChange={handleChange}
-        onKeyUp={handleKeyUp}
       />
-
-      {suggestions && (
-        <Suggestions
-          active={active}
-          setActive={setActive}
-          suggestions={suggestions}
-          onSelect={handleSelect}
-        />
-      )}
     </form>
   );
 };

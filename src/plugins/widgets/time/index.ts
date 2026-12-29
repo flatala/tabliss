@@ -4,8 +4,8 @@ import TimeSettings from "./TimeSettings";
 
 const config: Config = {
   key: "widget/time",
-  name: "Time",
-  description: "Be on time.",
+  name: "Clock & Weather",
+  description: "Time, date, and local weather.",
   dashboardComponent: Time,
   settingsComponent: TimeSettings,
 };

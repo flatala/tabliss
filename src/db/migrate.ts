@@ -2,8 +2,8 @@ import { DB } from "../lib";
 import { importStore } from "./action";
 import { cache, db } from "./state";
 
-/** Migrate extension data */
-const migrateExtension = async (): Promise<void> => {
+/** Check and migrate extension data */
+export const migrate = async (): Promise<void> => {
   const key = "persist:data";
   const stored = await browser.storage.sync.get(key);
   if (stored[key]) {
@@ -16,26 +16,6 @@ const migrateExtension = async (): Promise<void> => {
     await browser.storage.sync.remove(key);
   }
 };
-
-/** Migrate web data */
-const migrateWeb = async (): Promise<void> => {
-  const key = "tabliss/data/persist:data";
-  const data = localStorage.getItem(key);
-  if (data) {
-    // Migrate if new database is empty
-    if (db.cache.size === 0) {
-      try {
-        importStore(JSON.parse(data));
-        migrateCache();
-        clearDangling();
-      } catch {}
-    }
-    localStorage.removeItem(key);
-  }
-};
-
-/** Check and migrate data */
-export const migrate = BUILD_TARGET === "web" ? migrateWeb : migrateExtension;
 
 /** Migrate cache data */
 const migrateCache = (): void => {

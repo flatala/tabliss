@@ -1,10 +1,8 @@
 import React from "react";
-import { FormattedMessage } from "react-intl";
 import { UiContext } from "../../contexts/ui";
 import { exportStore, importStore, resetStore } from "../../db/action";
 import { useKeyPress } from "../../hooks";
-import { Icon } from "../shared";
-import Logo from "../shared/Logo";
+import { Icon, IconButton } from "../shared";
 import Background from "./Background";
 import Persist from "./Persist";
 import "./Settings.sass";
@@ -17,7 +15,7 @@ const Settings: React.FC = () => {
   const handleReset = () => {
     if (
       confirm(
-        "Are you sure you want to delete all of your Tabliss settings? This cannot be undone.",
+        "Are you sure you want to delete all of your settings? This cannot be undone.",
       )
     )
       resetStore();
@@ -33,7 +31,7 @@ const Settings: React.FC = () => {
     document.body.appendChild(a);
     a.style.display = "none";
     a.href = url;
-    a.download = "tabliss.json";
+    a.download = "newtab-settings.json";
     a.click();
     window.URL.revokeObjectURL(url);
     document.body.removeChild(a);
@@ -56,7 +54,7 @@ const Settings: React.FC = () => {
             } catch (error) {
               alert(
                 `Invalid import file: ${
-                  error instanceof Error ? error.message : "Uknown error"
+                  error instanceof Error ? error.message : "Unknown error"
                 }`,
               );
             }
@@ -76,7 +74,12 @@ const Settings: React.FC = () => {
       <a onClick={toggleSettings} className="fullscreen" />
 
       <div className="plane">
-        <Logo />
+        <header className="Settings-header">
+          <h1>Settings</h1>
+          <IconButton onClick={toggleSettings} title="Close settings">
+            <Icon name="x" />
+          </IconButton>
+        </header>
 
         <Background />
 
@@ -84,56 +87,15 @@ const Settings: React.FC = () => {
 
         <System />
 
-        <p style={{ marginBottom: "2rem" }}>
-          <a onClick={handleImport}>Import</a>,{" "}
-          <a onClick={handleExport}>export</a> or{" "}
-          <a onClick={handleReset}>reset</a> your settings
-        </p>
-
-        <Persist />
-
-        <div style={{ textAlign: "center" }} className="Widget">
-          <h4>Support Tabliss</h4>
-          <p>
-            <a
-              href="https://www.paypal.com/donate/?hosted_button_id=FK7VRWS9A2EW4"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="button button--primary"
-              title="I do love coffee"
-            >
-              <Icon name="coffee" /> Donate a coffee 😍
-            </a>
-          </p>
-          <p>
-            <a href="https://tabliss.io/" target="_blank">
-              <Icon name="globe" /> Website
-            </a>
-            &nbsp;&nbsp;
-            <a
-              href="https://twitter.com/tabliss"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <Icon name="twitter" /> Twitter
-            </a>
-            &nbsp;&nbsp;
-            <a
-              href="https://github.com/joelshepherd/tabliss"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <Icon name="github" /> GitHub
-            </a>
-          </p>
+        <div className="Settings-actions">
+          <a onClick={handleImport}>Import</a>
+          <span>·</span>
+          <a onClick={handleExport}>Export</a>
+          <span>·</span>
+          <a onClick={handleReset}>Reset</a>
         </div>
 
-        <FormattedMessage
-          id="settings.translationCredits"
-          description="Give yourself some credit :)"
-          defaultMessage=" "
-          tagName="p"
-        />
+        <Persist />
       </div>
     </div>
   );

@@ -79,14 +79,8 @@ const initData: State = {
     order: 0,
     display: {
       position: "middleCentre",
-    },
-  },
-  "widget/default-greeting": {
-    id: "default-greeting",
-    key: "widget/greeting",
-    order: 1,
-    display: {
-      position: "middleCentre",
+      align: "centre",
+      y: 30,
     },
   },
   focus: false,
@@ -101,12 +95,6 @@ export const db = DB.init<State>(initData);
 export const cache = DB.init<Record<string, unknown | undefined>>();
 
 // Persist data
-export const dbStorage =
-  BUILD_TARGET === "web"
-    ? Storage.indexeddb(db, "tabliss/config")
-    : Storage.extension(db, "tabliss/config", "sync");
+export const dbStorage = Storage.extension(db, "tabliss/config", "sync");
 
-export const cacheStorage =
-  BUILD_TARGET === "firefox"
-    ? Storage.extension(cache, "tabliss/cache", "local")
-    : Storage.indexeddb(cache, "tabliss/cache");
+export const cacheStorage = Storage.extension(cache, "tabliss/cache", "local");

@@ -4,14 +4,10 @@
   "license": "GPL-3.0",
   "private": true,
   "scripts": {
-    "build": "npm run build:web",
-    "build:chromium": "NODE_ENV=production BUILD_TARGET=chromium webpack",
-    "build:firefox": "NODE_ENV=production BUILD_TARGET=firefox webpack",
-    "build:web": "NODE_ENV=production BUILD_TARGET=web webpack",
-    "dev": "npm run dev:web",
-    "dev:chromium": "BUILD_TARGET=chromium webpack --watch",
-    "dev:firefox": "BUILD_TARGET=firefox webpack --watch",
-    "dev:web": "BUILD_TARGET=web webpack serve",
+    "build": "NODE_ENV=production webpack",
+    "build:firefox": "NODE_ENV=production webpack",
+    "dev": "webpack --watch",
+    "dev:firefox": "webpack --watch",
     "test": "tsc -p tsconfig.test.json && jest",
     "translations": "node ./scripts/translations.js"
   },

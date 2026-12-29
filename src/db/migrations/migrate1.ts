@@ -4,7 +4,6 @@ import { defaultData as defaultGradientData } from "../../plugins/backgrounds/gr
 import { defaultData as defaultUnsplashData } from "../../plugins/backgrounds/unsplash/types";
 import { defaultData as defaultSearchData } from "../../plugins/widgets/search/types";
 import { defaultData as defaultTimeData } from "../../plugins/widgets/time/types";
-import { defaultData as defaultTodoData } from "../../plugins/widgets/todo/types";
 
 // From:
 export interface Version1Config {
@@ -189,25 +188,6 @@ function translateData(type: string, storage?: Storage) {
 
     case "core/widgets/time":
       return storage ? { ...defaultTimeData, ...storage.settings } : undefined;
-
-    case "widgets/todo":
-      return storage
-        ? {
-            ...defaultTodoData,
-            ...storage.settings,
-            ...storage.local, // Move into data
-          }
-        : undefined;
-
-    case "extra/widgets/weather":
-      return storage
-        ? {
-            showDetails: storage.local.details || false, // Move into data
-            latitude: storage.settings.latitude,
-            longitude: storage.settings.longitude,
-            units: storage.settings.units || "auto",
-          }
-        : undefined;
 
     default:
       return storage ? storage.settings : undefined;

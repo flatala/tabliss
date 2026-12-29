@@ -4,6 +4,7 @@ import { setWidgetDisplay } from "../../db/action";
 import { selectWidgets } from "../../db/select";
 import { db, WidgetAlign, WidgetPosition, WidgetState } from "../../db/state";
 import { useSelector, useValue } from "../../lib/db/react";
+import { hasConfig } from "../../plugins";
 import Slot from "./Slot";
 import "./Widgets.sass";
 
@@ -15,10 +16,17 @@ type DragState = {
   y: number;
 };
 
-const inferAlign = (position: WidgetPosition): WidgetAlign => {
-  if (position.endsWith("Left")) return "left";
-  if (position.endsWith("Right")) return "right";
+const inferAlign = (position?: WidgetPosition): WidgetAlign => {
+  if (position?.endsWith("Left")) return "left";
+  if (position?.endsWith("Right")) return "right";
   return "centre";
+};
+
+const inferY = (position?: WidgetPosition): number => {
+  if (position?.startsWith("top")) return 12;
+  if (position?.startsWith("upper")) return 25;
+  if (position?.startsWith("bottom")) return 86;
+  return 50;
 };
 
 const snapHorizontal = (clientX: number): WidgetAlign => {
@@ -33,7 +41,9 @@ const clampY = (percent: number): number =>
 
 const Widgets: React.FC = () => {
   const focus = useValue(db, "focus");
-  const widgets = useSelector(db, selectWidgets);
+  const widgets = useSelector(db, selectWidgets).filter((widget) =>
+    hasConfig(widget.key),
+  );
   const { arranging, setArranging } = React.useContext(UiContext);
   const [drag, setDrag] = React.useState<DragState | null>(null);
   const dragRef = React.useRef<DragState | null>(null);
@@ -64,7 +74,9 @@ const Widgets: React.FC = () => {
 
       const nextCenterY =
         current.startCenterY + (event.clientY - current.startPointerY);
-      const nextY = clampY((nextCenterY / Math.max(window.innerHeight, 1)) * 100);
+      const nextY = clampY(
+        (nextCenterY / Math.max(window.innerHeight, 1)) * 100,
+      );
       const nextAlign = snapHorizontal(event.clientX);
 
       setDrag((prev) =>
@@ -120,39 +132,6 @@ const Widgets: React.FC = () => {
     [],
   );
 
-  const slotWidgets: WidgetState[] = [];
-  const freeWidgets: Array<{ widget: WidgetState; align: WidgetAlign; y: number }> = [];
-
-  for (const widget of widgets) {
-    if (drag && drag.id === widget.id) {
-      freeWidgets.push({ widget, align: drag.align, y: drag.y });
-    } else if (widget.display.y !== undefined) {
-      freeWidgets.push({
-        widget,
-        align: widget.display.align ?? inferAlign(widget.display.position),
-        y: widget.display.y,
-      });
-    } else {
-      slotWidgets.push(widget);
-    }
-  }
-
-  // TODO: one day we'll have `Array.groupBy` accepted by tc39
-  const grouped = slotWidgets.reduce<
-    Partial<Record<WidgetPosition, WidgetState[]>>
-  >(
-    (carry, widget) => ({
-      ...carry,
-      [widget.display.position]: [
-        ...(carry[widget.display.position] ?? []),
-        widget,
-      ],
-    }),
-    {},
-  );
-
-  const slots = Object.entries(grouped) as [WidgetPosition, WidgetState[]][];
-
   return (
     <div
       className={`Widgets fullscreen${arranging ? " Widgets--arranging" : ""}`}
@@ -166,29 +145,27 @@ const Widgets: React.FC = () => {
         )}
 
         {!focus &&
-          slots.map(([position, groupedWidgets]) => (
-            <Slot
-              key={position}
-              position={position}
-              widgets={groupedWidgets}
-              arranging={arranging}
-              draggingId={drag?.id ?? null}
-              onWidgetDragStart={handleWidgetDragStart}
-            />
-          ))}
+          widgets.map((widget) => {
+            const isDragging = drag?.id === widget.id;
+            const align = isDragging
+              ? drag.align
+              : widget.display.align ?? inferAlign(widget.display.position);
+            const y = isDragging
+              ? drag.y
+              : widget.display.y ?? inferY(widget.display.position);
 
-        {!focus &&
-          freeWidgets.map(({ widget, align, y }) => (
-            <Slot
-              key={widget.id}
-              align={align}
-              y={y}
-              widgets={[widget]}
-              arranging={arranging}
-              draggingId={drag?.id ?? null}
-              onWidgetDragStart={handleWidgetDragStart}
-            />
-          ))}
+            return (
+              <Slot
+                key={widget.id}
+                align={align}
+                y={y}
+                widget={widget}
+                arranging={arranging}
+                dragging={isDragging}
+                onWidgetDragStart={handleWidgetDragStart}
+              />
+            );
+          })}
       </div>
 
       {arranging && (
