@@ -39,7 +39,6 @@ const Search: FC<Props> = ({ data = defaultData }) => {
   return (
     <form className="Search" onSubmit={handleSubmit}>
       <input
-        autoFocus
         defaultValue=""
         placeholder={placeholder}
         aria-label={placeholder}

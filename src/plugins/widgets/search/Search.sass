@@ -23,15 +23,19 @@
         color: var(--glass-text)
         font-size: 0.8em
         text-align: center
-        caret-color: transparent
+        caret-color: var(--glass-text)
 
         &::placeholder
             color: var(--glass-text)
             opacity: 1
+            transition: opacity 150ms ease
 
         &:focus
             outline: none
             background-color: var(--glass-focus)
+
+            &::placeholder
+                opacity: 0
 
         @media (forced-colors: active)
             &:focus-visible
@@ -40,7 +44,12 @@
 
 .Dashboard .Search > input
     color: var(--glass-text)
+    caret-color: var(--glass-text)
 
     &::placeholder
         color: var(--glass-text)
         opacity: 1
+        transition: opacity 150ms ease
+
+    &:focus::placeholder
+        opacity: 0
